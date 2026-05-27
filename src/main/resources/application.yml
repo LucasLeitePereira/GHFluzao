@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: scmflusao
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/scmflusao
+
+server:
+  port: 8080
