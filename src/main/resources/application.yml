@@ -3,7 +3,7 @@ spring:
     name: scmflusao
   data:
     mongodb:
-      uri: mongodb://localhost:27017/scmflusao
+      uri: mongodb://admin:senha123@localhost:27017/scmflusao?authSource=admin
 
 server:
   port: 8080
