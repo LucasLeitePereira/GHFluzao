@@ -1,5 +1,6 @@
 package com.scmflusao.controller;
 
+import com.scmflusao.exception.BusinessRuleException;
 import com.scmflusao.exception.DuplicateResourceException;
 import com.scmflusao.exception.ResourceNotFoundException;
 import java.util.Map;
@@ -20,6 +21,12 @@ public class ApiExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public Map<String, String> handleNotFound(ResourceNotFoundException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
+    @ExceptionHandler(BusinessRuleException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> handleBusinessRule(BusinessRuleException ex) {
         return Map.of("error", ex.getMessage());
     }
 }
